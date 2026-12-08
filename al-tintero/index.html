@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al tintero · Kibo</title>
+<meta name="description" content="Atrapa las gotas con el tintero antes de que manchen la hoja. Un juego corto de Kibo.">
+<meta name="theme-color" content="#b9e4ff">
+<link rel="canonical" href="https://kibo.taller.ink/al-tintero/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body class="pagina-juego">
+
+<a class="volver" href="/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>Kibo</a>
+
+<main>
+  <div>
+    <div class="juego" id="juego">
+      <div class="juego-caja">
+        <div class="marcador">
+          <h1>Al tintero</h1>
+          <p class="puntos" aria-live="polite">Gotas <b>0</b> <span class="doble" hidden>×2</span></p>
+          <p class="record">Mejor <b>0</b></p>
+          <p class="vidas" aria-label="Manchas que quedan"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 2S4 18 4 26a12 12 0 0 0 24 0C28 18 16 2 16 2z"/></svg><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 2S4 18 4 26a12 12 0 0 0 24 0C28 18 16 2 16 2z"/></svg><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 2S4 18 4 26a12 12 0 0 0 24 0C28 18 16 2 16 2z"/></svg></p>
+        </div>
+        <div class="tablero">
+          <canvas width="360" height="480" tabindex="0" aria-label="Hoja con el tintero. Muévelo con el dedo, el mouse o las flechas."></canvas>
+          <div class="aviso">
+            <h2></h2>
+            <p></p>
+            <button type="button"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="ayuda">Flechas o A y D para mover; barra espaciadora para apurar.</p>
+  </div>
+</main>
+
+<script src="juego.js" defer></script>
+</body>
+</html>

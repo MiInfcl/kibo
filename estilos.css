@@ -1,0 +1,144 @@
+/* kibo.taller.ink · el taller de juegos */
+:root {
+  --cielo: #b9e4ff;
+  --lila: #efeaff;
+  --tinta-cielo: #20465f;
+  --tinta: #1a1530;
+  --tinta-2: #4d4566;
+  --morado: #7a5cff;
+  --naranja: #ff6b3d;
+  --amarillo: #ffd23f;
+  --linea: #e9dcb8;
+  --papel: #fffdf8;
+  --sombra-1: 0 2px 0 rgba(26, 21, 48, .12), 0 12px 24px -12px rgba(26, 21, 48, .35);
+  --sombra-2: 0 3px 0 rgba(26, 21, 48, .14), 0 22px 40px -16px rgba(26, 21, 48, .45);
+  --rebote: cubic-bezier(.3, 1.6, .5, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  background: var(--lila); color: var(--tinta);
+  font: 17px/1.5 "Fredoka", system-ui, sans-serif;
+}
+::selection { background: var(--morado); color: #fff; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 8px; }
+
+/* Volver al taller */
+.volver {
+  position: absolute; top: 18px; left: 20px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px 6px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, .55);
+  font-weight: 500; font-size: 15px; text-decoration: none;
+  transition: background .2s, transform .2s var(--rebote);
+}
+.volver:hover { background: #fff; transform: translateX(-2px); }
+.volver svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Portada: cielo, nubes y un suelo donde salta la gota */
+.cielo { position: relative; overflow: hidden; background: var(--cielo); padding: 84px 20px 0; text-align: center; }
+.nube { position: absolute; fill: #fff; opacity: .85; }
+.nube.n1 { width: 140px; top: 34px; left: 7%; }
+.nube.n2 { width: 96px; top: 96px; right: 9%; }
+.marca { margin: 0; font-weight: 600; font-size: clamp(76px, 18vw, 150px); line-height: .85; letter-spacing: -0.03em; }
+.bajada { margin: 18px auto 0; max-width: 26em; color: var(--tinta-cielo); font-size: 19px; text-wrap: balance; }
+.escenario { position: relative; height: 128px; margin: 26px -20px 0; }
+.suelo { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: var(--morado); border-top: 4px solid var(--tinta); }
+.bloques { position: absolute; bottom: 92px; left: calc(50% + 70px); display: flex; }
+.bloques span { width: 34px; height: 34px; background: var(--naranja); border: 3.5px solid var(--tinta); border-radius: 4px; margin-left: -3.5px; }
+.saltarin { position: absolute; bottom: 40px; left: calc(50% - 40px); width: 52px; transform-origin: 50% 100%; animation: saltar 1.8s cubic-bezier(.3, 0, .3, 1) infinite; }
+@keyframes saltar {
+  0%, 100% { transform: translateY(0) scale(1.1, .9); }
+  12% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(var(--salto, -58px)) scale(.95, 1.06); }
+  78% { transform: translateY(0) scale(1); }
+}
+
+main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 44px 20px 56px; }
+.grupo { margin: 0 4px 18px; font-size: 17px; font-weight: 500; color: var(--tinta-2); }
+
+.juegos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.juego-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border: 3.5px solid var(--tinta); border-radius: 18px; box-shadow: var(--sombra-1);
+  transition: transform .22s var(--rebote), box-shadow .22s;
+}
+.juego-card:has(a):hover, .juego-card:has(a):focus-within { transform: translateY(-5px) rotate(-1deg); box-shadow: var(--sombra-2); }
+.juego-card:has(a):active { transform: translateY(1px); transition-duration: .06s; }
+.juego-card .art { aspect-ratio: 16 / 10; background: var(--papel); border-bottom: 3.5px solid var(--tinta); }
+.juego-card .art svg { display: block; width: 100%; height: 100%; }
+.juego-card .cuerpo { padding: 14px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.juego-card h2 { margin: 0 0 4px; font-size: 26px; font-weight: 600; line-height: 1.1; }
+.juego-card h2 a { text-decoration: none; }
+.juego-card h2 a::after { content: ""; position: absolute; inset: 0; }
+.juego-card h2 a:focus-visible { outline: none; }
+.juego-card p { margin: 0 0 14px; color: var(--tinta-2); font-size: 16px; line-height: 1.4; }
+.etiqueta { margin-top: auto; align-self: flex-start; padding: 3px 11px; border-radius: 999px; background: var(--amarillo); border: 2.5px solid var(--tinta); font-size: 14px; font-weight: 500; }
+.juego-card .gota-tinta { transform-box: fill-box; transform-origin: 50% 0; }
+.juego-card:hover .gota-tinta { animation: caer 1s cubic-bezier(.5, 0, .9, .5) infinite; }
+@keyframes caer { from { transform: translateY(-30px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(26px); } }
+
+.proximo { background: transparent; border-style: dashed; box-shadow: none; }
+.proximo .art { background: transparent; border-bottom-style: dashed; display: grid; place-items: center; }
+.proximo .art svg { width: 84px; height: 84px; }
+.proximo .etiqueta { background: transparent; }
+
+.pie { padding: 0 20px 40px; text-align: center; color: var(--tinta-2); font-size: 15px; }
+.pie a { text-underline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .cielo { padding-top: 76px; }
+  .nube.n1 { width: 100px; top: 54px; left: -10px; }
+  .nube.n2 { width: 70px; top: 120px; right: -6px; }
+  .bajada { font-size: 17px; }
+  .escenario { height: 150px; margin-top: 14px; }
+  .saltarin { --salto: -46px; width: 46px; }
+  .bloques { left: calc(50% + 40px); bottom: 84px; }
+  .bloques span { width: 28px; height: 28px; }
+  main { padding: 32px 16px 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Página del juego ---------- */
+.pagina-juego { background: var(--cielo); }
+.pagina-juego main { display: flex; justify-content: center; align-items: flex-start; padding: 70px 12px 40px; }
+.juego {
+  width: min(420px, 100%);
+  border-radius: 18px; overflow: hidden; border: 3.5px solid var(--tinta);
+  background: var(--papel); color: var(--tinta); box-shadow: var(--sombra-2);
+  font-family: "Fredoka", system-ui, sans-serif;
+}
+.juego-caja { position: relative; padding: 16px; }
+.marcador { display: flex; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.marcador h1 { margin: 0 auto 0 0; font-size: 30px; font-weight: 600; line-height: 1; width: 100%; }
+.marcador p { margin: 0; font-size: 15px; color: var(--tinta-2); }
+.marcador b { color: var(--tinta); font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.doble { display: inline-block; margin-left: 2px; padding: 0 7px; border-radius: 6px; background: var(--naranja); color: #fff; font-weight: 600; font-size: 13px; transform: rotate(-4deg); }
+.doble[hidden] { display: none; }
+.vidas { display: flex; gap: 5px; margin-left: auto !important; align-self: center; }
+.vidas svg { width: 13px; height: 16px; fill: var(--tinta); transition: opacity .2s, transform .3s; }
+.vidas svg.gastada { opacity: .18; transform: scale(.8); }
+.tablero { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 2.5px var(--tinta); }
+.tablero canvas { display: block; width: 100%; height: auto; max-height: calc(100dvh - 210px); aspect-ratio: 3 / 4; object-fit: contain; touch-action: none; cursor: none; background: var(--papel); }
+.tablero canvas:focus-visible { outline: none; }
+.aviso {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; text-align: center; background: rgba(255, 253, 248, .88);
+}
+.aviso[hidden] { display: none; }
+.aviso h2 { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.02; }
+.aviso p { margin: 10px 0 0; max-width: 24em; color: var(--tinta-2); font-size: 16px; text-wrap: pretty; }
+.aviso button {
+  margin-top: 20px; padding: 11px 24px; border: 3px solid var(--tinta); border-radius: 999px; cursor: pointer;
+  background: var(--amarillo); color: var(--tinta); box-shadow: var(--sombra-1);
+  font: 600 17px "Fredoka", system-ui, sans-serif;
+  transition: transform .22s var(--rebote), box-shadow .22s;
+}
+.aviso button:hover, .aviso button:focus-visible { transform: translateY(-2px) rotate(-2deg); box-shadow: var(--sombra-2); outline: none; }
+.ayuda { margin: 12px 4px 0; color: var(--tinta-cielo); font-size: 14px; text-align: center; }
