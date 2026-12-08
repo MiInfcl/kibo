@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Puntería a dos · Kibo</title>
+  <meta name="description" content="Un minuto por jugador para acertar la mayor cantidad de dianas. Para dos, en el mismo aparato. Un juego de Kibo.">
+  <link rel="canonical" href="https://kibo.taller.ink/punteria/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior -->
+    <header class="topbar">
+      <div class="brand">
+        <a class="brand-icon" href="/" title="Volver a Kibo" aria-label="Volver a Kibo">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="12" cy="12" r="5.5" stroke="#60a5fa" stroke-width="2"/>
+            <circle cx="12" cy="12" r="2.2" fill="#f59e0b"/>
+          </svg>
+        </a>
+        <div class="brand-text">
+          <h1>Puntería 1 Minuto</h1>
+          <span class="brand-sub">2 Jugadores &middot; Mouse o Pantalla Táctil</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-card stat-turn" id="turn-card">
+          <span class="stat-label">Turno actual</span>
+          <span class="stat-value turn-badge" id="turn-label">Jugador 1</span>
+        </div>
+
+        <div class="stat-card stat-timer" id="timer-card">
+          <span class="stat-label">Tiempo</span>
+          <span class="stat-value" id="timer-value">01:00</span>
+        </div>
+
+        <div class="stat-card stat-score">
+          <span class="stat-label">Puntos</span>
+          <span class="stat-value" id="score-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Dianas</span>
+          <span class="stat-value" id="hits-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Precisión</span>
+          <span class="stat-value" id="acc-value">100%</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Racha</span>
+          <span class="stat-value streak-val" id="streak-value">0</span>
+        </div>
+
+        <div class="stat-card stat-best">
+          <span class="stat-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+            Récord
+          </span>
+          <span class="stat-value" id="best-value">0</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-sound" type="button" title="Silenciar o activar sonido" aria-label="Sonido">
+          <svg id="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-pause" type="button" title="Pausar (P)" aria-label="Pausar">
+          <svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <rect x="6" y="4" width="4" height="16" rx="1"/>
+            <rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+          <svg id="icon-play" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="6 3 20 12 6 21 6 3"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-restart" type="button" title="Reiniciar duelo (R)" aria-label="Reiniciar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Campo de tiro -->
+    <main class="range-stage">
+      <div class="range-frame">
+        <canvas id="range-canvas"></canvas>
+
+        <!-- Overlays de flujo -->
+        <div class="range-overlay" id="overlay">
+          <!-- Inicio -->
+          <div class="overlay-card" id="overlay-start">
+            <div class="overlay-badge">DUELO DE PUNTERÍA</div>
+            <h2>1 minuto por jugador</h2>
+            <p class="overlay-desc">
+              Cada jugador tiene <strong>60 segundos</strong> para acertar a la mayor cantidad de dianas con clic o toque directo. Apunta al centro para sumar más puntos y mantener tu racha.
+            </p>
+
+            <div class="ring-legend">
+              <div class="legend-item">
+                <span class="dot bull"></span>
+                <span>Centro: <strong>+100</strong></span>
+              </div>
+              <div class="legend-item">
+                <span class="dot mid"></span>
+                <span>Medio: <strong>+60</strong></span>
+              </div>
+              <div class="legend-item">
+                <span class="dot outer"></span>
+                <span>Borde: <strong>+30</strong></span>
+              </div>
+            </div>
+
+            <div class="difficulty-selector">
+              <span class="selector-label">Tamaño de dianas</span>
+              <div class="selector-options" role="group" aria-label="Tamaño de dianas">
+                <button type="button" class="diff-btn" data-diff="easy">Grandes</button>
+                <button type="button" class="diff-btn active" data-diff="normal">Normal</button>
+                <button type="button" class="diff-btn" data-diff="hard">Precisión</button>
+              </div>
+            </div>
+
+            <button type="button" class="primary-btn" id="btn-start-p1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"/>
+              </svg>
+              Iniciar turno del Jugador 1
+            </button>
+          </div>
+
+          <!-- Pausa -->
+          <div class="overlay-card hidden" id="overlay-pause">
+            <button type="button" class="close-circle-btn" id="btn-resume-x" title="Reanudar" aria-label="Cerrar pausa">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+            <div class="overlay-badge">PAUSA</div>
+            <h2>Tiempo detenido</h2>
+            <p class="overlay-desc">Toma un respiro. Tu cronómetro sigue exactamente donde lo dejaste.</p>
+            <div class="overlay-actions">
+              <button type="button" class="primary-btn" id="btn-resume">Continuar</button>
+              <button type="button" class="secondary-btn" id="btn-pause-restart">Reiniciar duelo</button>
+            </div>
+          </div>
+
+          <!-- Cambio a Jugador 2 -->
+          <div class="overlay-card hidden" id="overlay-intermission">
+            <div class="overlay-badge">FIN TURNO JUGADOR 1</div>
+            <h2>Marca a superar: <span id="p1-target-score">0</span> pts</h2>
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span>Dianas acertadas</span>
+                <strong id="p1-inter-hits">0</strong>
+              </div>
+              <div class="summary-item">
+                <span>Precisión</span>
+                <strong id="p1-inter-acc">0%</strong>
+              </div>
+              <div class="summary-item">
+                <span>Centros exactos</span>
+                <strong id="p1-inter-bulls">0</strong>
+              </div>
+              <div class="summary-item">
+                <span>Mejor racha</span>
+                <strong id="p1-inter-streak">0</strong>
+              </div>
+            </div>
+            <p class="overlay-desc">Pasa el mouse o la pantalla al <strong>Jugador 2</strong> cuando esté listo.</p>
+            <button type="button" class="primary-btn p2-btn" id="btn-start-p2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"/>
+              </svg>
+              Iniciar turno del Jugador 2
+            </button>
+          </div>
+
+          <!-- Resultado Final -->
+          <div class="overlay-card wide hidden" id="overlay-final">
+            <div class="overlay-badge" id="winner-badge">RESULTADO DEL DUELO</div>
+            <h2 id="winner-title">¡Ganó el Jugador 1!</h2>
+
+            <div class="versus-grid">
+              <div class="versus-col" id="final-card-p1">
+                <div class="versus-head p1">Jugador 1</div>
+                <div class="versus-score" id="final-p1-score">0</div>
+                <div class="versus-meta">
+                  <span>Dianas: <strong id="final-p1-hits">0</strong></span>
+                  <span>Precisión: <strong id="final-p1-acc">0%</strong></span>
+                  <span>Centros: <strong id="final-p1-bulls">0</strong></span>
+                  <span>Racha máx: <strong id="final-p1-streak">0</strong></span>
+                </div>
+              </div>
+
+              <div class="versus-col" id="final-card-p2">
+                <div class="versus-head p2">Jugador 2</div>
+                <div class="versus-score" id="final-p2-score">0</div>
+                <div class="versus-meta">
+                  <span>Dianas: <strong id="final-p2-hits">0</strong></span>
+                  <span>Precisión: <strong id="final-p2-acc">0%</strong></span>
+                  <span>Centros: <strong id="final-p2-bulls">0</strong></span>
+                  <span>Racha máx: <strong id="final-p2-streak">0</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="primary-btn" id="btn-play-again">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              Jugar otro duelo
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

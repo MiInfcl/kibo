@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Autopista · Kibo</title>
+  <meta name="description" content="Cambia de pista, esquiva y adelanta en una autopista de tres carriles. Un juego corto de Kibo.">
+  <link rel="canonical" href="https://kibo.taller.ink/autopista/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior -->
+    <header class="topbar">
+      <div class="brand">
+        <a class="brand-icon" href="/" title="Volver a Kibo" aria-label="Volver a Kibo">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="6" y="3" width="12" height="18" rx="4" fill="#38bdf8"/>
+            <rect x="8" y="6.5" width="8" height="4.5" rx="1.2" fill="#0b1220"/>
+            <rect x="8" y="13.5" width="8" height="3" rx="1" fill="#0b1220"/>
+            <rect x="7" y="2" width="2.5" height="1.5" rx="0.6" fill="#fef08a"/>
+            <rect x="14.5" y="2" width="2.5" height="1.5" rx="0.6" fill="#fef08a"/>
+          </svg>
+        </a>
+        <div class="brand-text">
+          <h1>Autopista 3 Pistas</h1>
+          <span class="brand-sub">Esquiva y adelanta &middot; Flechas o deslizar</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-card stat-score">
+          <span class="stat-label">Puntaje</span>
+          <span class="stat-value" id="score-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Adelantados</span>
+          <span class="stat-value accent-amber" id="overtake-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Velocidad</span>
+          <span class="stat-value" id="speed-value">90 km/h</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Distancia</span>
+          <span class="stat-value" id="distance-value">0 m</span>
+        </div>
+
+        <div class="stat-card stat-best">
+          <span class="stat-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+            Récord
+          </span>
+          <span class="stat-value" id="best-value">0</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-sound" type="button" title="Silenciar o activar sonido" aria-label="Sonido">
+          <svg id="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-pause" type="button" title="Pausar (P)" aria-label="Pausar">
+          <svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <rect x="6" y="4" width="4" height="16" rx="1"/>
+            <rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+          <svg id="icon-play" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="6 3 20 12 6 21 6 3"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-restart" type="button" title="Reiniciar (R)" aria-label="Reiniciar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Área de carretera -->
+    <main class="road-stage">
+      <div class="road-frame">
+        <canvas id="road-canvas" width="440" height="680"></canvas>
+
+        <!-- Overlays -->
+        <div class="road-overlay" id="overlay">
+          <!-- Inicio -->
+          <div class="overlay-card" id="overlay-start">
+            <div class="overlay-badge">3 PISTAS &middot; ESQUIVA Y ADELANTA</div>
+            <h2>Adelanta sin chocar</h2>
+            <p class="overlay-desc">
+              Avanzas más rápido que los demás autos en la carretera. Cámbiale de pista hacia la <strong>izquierda</strong>, el <strong>medio</strong> o la <strong>derecha</strong> para esquivarlos.
+            </p>
+
+            <div class="controls-preview">
+              <div class="control-item">
+                <span class="control-title">Computador</span>
+                <span class="control-detail"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> cambiar de pista</span>
+              </div>
+              <div class="control-item">
+                <span class="control-title">Pantalla táctil</span>
+                <span class="control-detail">Desliza a izquierda o derecha</span>
+              </div>
+            </div>
+
+            <div class="pace-selector">
+              <span class="selector-label">Ritmo inicial</span>
+              <div class="selector-options" role="group" aria-label="Ritmo inicial">
+                <button type="button" class="pace-btn" data-pace="easy">Suave</button>
+                <button type="button" class="pace-btn active" data-pace="normal">Normal</button>
+                <button type="button" class="pace-btn" data-pace="fast">Rápido</button>
+              </div>
+            </div>
+
+            <button type="button" class="primary-btn" id="btn-start">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"/>
+              </svg>
+              Arrancar carrera
+            </button>
+          </div>
+
+          <!-- Pausa -->
+          <div class="overlay-card hidden" id="overlay-pause">
+            <button type="button" class="close-circle-btn" id="btn-resume-x" title="Reanudar" aria-label="Cerrar pausa">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+            <div class="overlay-badge">PAUSA</div>
+            <h2>Carrera en pausa</h2>
+            <p class="overlay-desc">Presiona <strong>P</strong> o el botón para seguir adelantando.</p>
+            <div class="overlay-actions">
+              <button type="button" class="primary-btn" id="btn-resume">Continuar</button>
+              <button type="button" class="secondary-btn" id="btn-pause-restart">Volver a empezar</button>
+            </div>
+          </div>
+
+          <!-- Fin de carrera -->
+          <div class="overlay-card hidden" id="overlay-gameover">
+            <div class="overlay-badge danger" id="gameover-badge">CHOQUE</div>
+            <h2>¡Fin de la carrera!</h2>
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span>Puntaje final</span>
+                <strong id="final-score">0</strong>
+              </div>
+              <div class="summary-item">
+                <span>Autos adelantados</span>
+                <strong id="final-overtakes">0</strong>
+              </div>
+              <div class="summary-item">
+                <span>Distancia</span>
+                <strong id="final-distance">0 m</strong>
+              </div>
+              <div class="summary-item">
+                <span>Velocidad máx.</span>
+                <strong id="final-speed">0 km/h</strong>
+              </div>
+            </div>
+            <button type="button" class="primary-btn" id="btn-play-again">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              Correr de nuevo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de pista actual / pista rápida en escritorio -->
+      <div class="lane-indicator" aria-hidden="true">
+        <span class="lane-pill" id="lane-pill-0">Izquierda</span>
+        <span class="lane-pill active" id="lane-pill-1">Medio</span>
+        <span class="lane-pill" id="lane-pill-2">Derecha</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

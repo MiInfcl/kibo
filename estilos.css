@@ -60,7 +60,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 44px 20px 56px; }
 .grupo { margin: 0 4px 18px; font-size: 17px; font-weight: 500; color: var(--tinta-2); }
 
-.juegos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.juegos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
 .juego-card {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
   background: #fff; border: 3.5px solid var(--tinta); border-radius: 18px; box-shadow: var(--sombra-1);
@@ -80,6 +80,15 @@ main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 44px 20p
 .juego-card .gota-tinta { transform-box: fill-box; transform-origin: 50% 0; }
 .juego-card:hover .gota-tinta { animation: caer 1s cubic-bezier(.5, 0, .9, .5) infinite; }
 @keyframes caer { from { transform: translateY(-30px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(26px); } }
+.juego-card:hover .rayas { animation: avanzar .5s linear infinite; }
+@keyframes avanzar { to { transform: translateY(38px); } }
+.juego-card .auto { transform: translate(143px, 120px); transition: transform .3s cubic-bezier(.3, 0, .3, 1); }
+.juego-card:hover .auto { transform: translate(203px, 120px); }
+.juego-card .diana { transform-box: fill-box; transform-origin: center; }
+.juego-card:hover .diana { animation: latir .7s ease-in-out infinite alternate; }
+@keyframes latir { to { transform: scale(1.06); } }
+.juego-card .pieza { transition: transform .45s cubic-bezier(.5, 0, .9, .5); }
+.juego-card:hover .pieza { transform: translateY(32px); }
 
 .proximo { background: transparent; border-style: dashed; box-shadow: none; }
 .proximo .art { background: transparent; border-bottom-style: dashed; display: grid; place-items: center; }
